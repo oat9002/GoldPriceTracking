@@ -12,7 +12,7 @@ function createCacheKey(...key: string[]): string {
 }
 
 export async function addPrice(buy: number, sell: number): Promise<void> {
-    db.addPrice(buy, sell);
+    await db.addPrice(buy, sell);
 
     deleteCacheByPrefix(priceCachePrefix);
 }

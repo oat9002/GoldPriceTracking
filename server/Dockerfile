@@ -11,7 +11,11 @@ WORKDIR /usr/src/app
 COPY . .
 
 # Run the command inside your image filesystem.
-RUN bun install
+RUN bun install --frozen-lockfile --production
+
+# Run as the unprivileged bun user; the logger writes to /var/log/app-logging.
+RUN mkdir -p /var/log/app-logging && chown -R bun:bun /var/log/app-logging
+USER bun
 
 # Inform Docker that the container is listening on the specified port at runtime.
 EXPOSE 4000

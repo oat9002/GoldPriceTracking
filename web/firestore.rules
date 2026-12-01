@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// Clients may only read gold prices. All writes come from the server through
+// the Admin SDK, which is not subject to these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /price/{priceId} {
+      allow get, list: if true;
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

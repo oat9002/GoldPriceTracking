@@ -1,6 +1,7 @@
 export enum StatusCode {
     badRequest = 400,
     okay = 200,
+    Unauthorized = 401,
     InternalServerError = 500,
     NotSupport = 501,
 }
